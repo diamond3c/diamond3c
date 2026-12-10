@@ -11,7 +11,7 @@ Elle s'installe sur l'écran d'accueil de l'iPhone et fonctionne ensuite sans co
 | `index.html` | L'application (une seule page) |
 | `manifest.webmanifest` | Nom, icônes et affichage plein écran |
 | `sw.js` | Mode hors ligne |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Icônes de l'application |
+| `icon-192-v3.png`, `icon-512-v3.png`, `icon-maskable-512-v3.png`, `apple-touch-icon-v3.png` | Icônes de l'application |
 | `.nojekyll` | Facultatif : dit à GitHub Pages de publier les fichiers tels quels (fichier caché) |
 
 ## Publier sur GitHub Pages
@@ -37,7 +37,7 @@ Elle s'installe sur l'écran d'accueil de l'iPhone et fonctionne ensuite sans co
 
 Remplacez `index.html` dans le dépôt. La page se met à jour toute seule dès que l'iPhone a internet.
 Si vous modifiez une icône ou le manifeste, changez aussi le numéro de version dans `sw.js`
-(`diamond3c-v7` devient `diamond3c-v8`) pour forcer le rafraîchissement.
+(`diamond3c-v9` devient `diamond3c-v10`) pour forcer le rafraîchissement.
 
 ## Tester sur votre ordinateur
 
@@ -51,3 +51,15 @@ Le mode hors ligne ne fonctionne que sur `localhost` ou en `https`, pas en ouvra
   Pour l'embarquer, placez les fichiers de police dans le dépôt et remplacez le lien Google Fonts dans `index.html`.
 - Ce dépôt n'a pas de licence. Ajoutez-en une (bouton **Add file → Create new file → LICENSE**) si vous voulez
   autoriser la réutilisation du code.
+
+## Domaine personnalisé : app.diamond3c.com
+
+Le fichier `CNAME` (contenu : `app.diamond3c.com`) est inclus : il faut le déposer
+à la racine du dépôt avec les autres fichiers.
+
+1. OVHcloud, zone DNS de diamond3c.com : ajouter un enregistrement CNAME,
+   sous-domaine `app`, cible `diamond3c.github.io.` (avec le point final).
+2. GitHub, Settings, Pages : champ « Custom domain » = `app.diamond3c.com`, Save.
+3. Quand GitHub valide le DNS, cocher « Enforce HTTPS ».
+4. Sur l'iPhone : supprimer l'ancienne icône, ouvrir https://app.diamond3c.com
+   dans Safari, puis Partager, Sur l'écran d'accueil.
