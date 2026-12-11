@@ -11,7 +11,7 @@ Elle s'installe sur l'écran d'accueil de l'iPhone et fonctionne ensuite sans co
 | `index.html` | L'application (une seule page) |
 | `manifest.webmanifest` | Nom, icônes et affichage plein écran |
 | `sw.js` | Mode hors ligne |
-| `icon-192-v3.png`, `icon-512-v3.png`, `icon-maskable-512-v3.png`, `apple-touch-icon-v3.png` | Icônes de l'application |
+| `icon-192-v5.png`, `icon-512-v5.png`, `icon-maskable-512-v5.png`, `apple-touch-icon-v5.png` | Icônes de l'application |
 | `.nojekyll` | Facultatif : dit à GitHub Pages de publier les fichiers tels quels (fichier caché) |
 
 ## Publier sur GitHub Pages

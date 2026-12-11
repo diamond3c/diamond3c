@@ -1,14 +1,14 @@
 /* Mode hors ligne de Diamond System.
    Pour publier une nouvelle version, changez le numéro ci-dessous (v3 -> v4). */
-const CACHE = "diamond3c-v11";
+const CACHE = "diamond3c-v13";
 const PRECACHE = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "icon-192-v3.png",
-  "icon-512-v3.png",
-  "icon-maskable-512-v3.png",
-  "apple-touch-icon-v3.png"
+  "icon-192-v5.png",
+  "icon-512-v5.png",
+  "icon-maskable-512-v5.png",
+  "apple-touch-icon-v5.png"
 ];
 
 self.addEventListener("install", (e) => {
