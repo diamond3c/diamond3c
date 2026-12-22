@@ -31,8 +31,9 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:
 .arr line{stroke:var(--red);stroke-width:.6}
 .vl{fill:#fff;stroke:#0b2a63;stroke-width:1.1px;paint-order:stroke;stroke-linejoin:round;font:700 6.6px "Bricolage Grotesque",system-ui,sans-serif}
 .dp{fill:#ffd23f;stroke:#0b2a63;stroke-width:1.1px;paint-order:stroke;stroke-linejoin:round;font:700 6.6px "Bricolage Grotesque",system-ui,sans-serif}
-.ibtn{position:absolute;top:6px;right:6px;z-index:6;width:30px;height:30px;border-radius:50%;border:1px solid #8c8c8c;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff 0%,#f4f4ec 50%,#a9a99b 100%);box-shadow:1px 2px 4px rgba(0,0,0,.35);color:#0b2a63;font:800 17px/1 "Bricolage Grotesque",system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ibtn{position:absolute;top:9px;right:8px;z-index:6;width:16px;height:16px;border-radius:50%;border:1px solid #8c8c8c;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff 0%,#f4f4ec 50%,#a9a99b 100%);box-shadow:1px 2px 4px rgba(0,0,0,.35);color:#0b2a63;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ibtn:active{transform:scale(.94)}
+.ibtn::after{content:"";position:absolute;inset:-8px}
 .fl{position:absolute;top:9px;z-index:6;width:16px;height:16px;border-radius:50%;border:1px solid #8c8c8c;padding:0;cursor:pointer;box-shadow:1px 2px 4px rgba(0,0,0,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:.45;background-color:#fff;background-size:cover;background-position:center}
 .fl[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 1.2px #fff,0 0 0 2.2px #0b2a63,1px 2px 3px rgba(0,0,0,.4)}
 .fl:active{transform:scale(.94)}
@@ -46,9 +47,21 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:
 @media (min-width:600px) and (min-height:700px){
 main{max-width:min(100vw,calc((100dvh - 120px)*.58 + 24px));gap:12px}
 .btn{min-height:88px;border-radius:14px}.btn span{font-size:.95rem}.btn b{font-size:1.9rem}.btn small{font-size:.8rem}
-.ibtn{width:40px;height:40px;top:9px;right:9px;font-size:22px}
+.ibtn{width:22px;height:22px;top:12px;right:11px;font-size:15px}.essai{top:12px;font-size:14px;padding:4px 12px}
 .fl{width:22px;height:22px;top:12px}#fr{left:11px}#en{left:40px}
 }
+.essai{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:none;background:rgba(11,42,99,.94);color:#ffd23f;border:1px solid #c58a5a;border-radius:999px;padding:3px 10px;font:700 11px/1.2 "Bricolage Grotesque",system-ui,sans-serif;white-space:nowrap}
+#lock{z-index:7;justify-content:center;align-items:center}
+#lock h2{margin-top:0!important;font-size:1.25em}
+#lock p{margin:0 0 .7em}
+.lk{font:inherit;font-weight:700;font-size:1.2em;padding:.55em 1.1em;border-radius:999px;border:2px solid #ffd23f;background:transparent;color:#ffd23f;cursor:pointer;margin:.2em 0 .5em;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lk.gold{background:#ffd23f;color:#0b2a63}
+.lk[disabled]{opacity:.5;cursor:not-allowed}
+#lock input{font:600 16px/1.2 system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:.08em;text-transform:uppercase;width:92%;padding:.5em;border-radius:8px;border:2px solid #c58a5a;background:#fff;color:#0b2a63;margin:.2em 0 .4em}
+#lock .msg{min-height:1.4em;color:#ffd23f;margin:0 0 .3em}
+#lock .code{-webkit-user-select:text;user-select:text;font:800 1.5em/1.2 system-ui,sans-serif;letter-spacing:.08em;background:rgba(255,255,255,.14);border-radius:8px;padding:.45em .6em;margin:.2em 0 .8em;word-break:break-all}
+.act u{cursor:pointer;color:#ffd23f;padding:.3em .2em;display:inline-block}
+.unlocked .act{display:none}
 .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .btn{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:68px;padding:6px 3px;border-radius:12px;border:2px solid var(--c);background:var(--tint);color:var(--c);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;line-height:1.15}
 .btn span{font-size:.74rem;font-weight:600;text-align:center}
@@ -73,6 +86,7 @@ main{max-width:min(100vw,calc((100dvh - 120px)*.58 + 24px));gap:12px}
 <div class="board">
 <button type="button" class="fl" id="fr" aria-label="Français" title="Français" aria-pressed="true"></button>
 <button type="button" class="fl" id="en" aria-label="English" title="English" aria-pressed="false"></button>
+<div class="essai" id="essai" aria-live="polite"></div>
 <button type="button" class="ibtn" id="info" aria-label="Informations" aria-expanded="false">i</button>
 <div class="sheet" id="sheet" role="dialog" aria-label="Informations">
 <h2>But du jeu</h2>
@@ -92,8 +106,9 @@ main{max-width:min(100vw,calc((100dvh - 120px)*.58 + 24px));gap:12px}
 <h2>Limites</h2>
 <p>Valable seulement si l’attaque va de la <b>grande bande vers la petite bande</b> et si <b>départ ≥ arrivée</b>.</p>
 <p>C’est un système <b>théorique</b>, les points proposés sont indicatifs et restent à l’appréciation du joueur.</p>
-<p class="cp">Copyright diamond3c</p>
+<p class="cp">Copyright diamond3c<span class="act"> · <u data-a="code">Code d’activation</u></span></p>
 </div>
+<div class="sheet" id="lock" role="dialog" aria-modal="true"></div>
 <svg id="table" viewBox="-202 -18 202 348" role="img" aria-label="Billard français vu de dessus, posé dans le sens de la hauteur : tapis bleu, bandes en bois, diamants, billes rouge et jaune">
 <defs>
 <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2b"/><stop offset="1" stop-color="#5a3219"/></linearGradient>
@@ -205,7 +220,7 @@ refreshNote()}
 function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(world.getScreenCTM().inverse())}
 function setBall(e){var p=pt({clientX:e.clientX,clientY:e.clientY-((window.innerWidth>=600&&window.innerHeight>=700)?84:LOFF)});cur.x=Math.min(X1-BR,Math.max(X0+BR,p.x));cur.y=Math.min(Y1-BR,Math.max(Y0+BR,p.y));if(cur===ball3)wb.setAttribute("transform","translate("+ball3.x+","+ball3.y+")");update()}
 var drag=false,cur=ball;
-["selectstart","contextmenu","dragstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault()})});
+["selectstart","contextmenu","dragstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;t=t&&t.nodeType===3?t.parentNode:t;if(t&&t.closest&&t.closest("input,textarea,.code"))return;e.preventDefault()})});
 svg.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")e.preventDefault();var p=pt(e);if(p.x>=X0&&p.x<=X1&&p.y>=Y0&&p.y<=Y1){var d1=Math.hypot(p.x-ball.x,p.y-ball.y),d2=Math.hypot(p.x-ball2.x,p.y-ball2.y),d3=Math.hypot(p.x-ball3.x,p.y-ball3.y);cur=d1<=d2&&d1<=d3?ball:(d2<=d3?ball2:ball3);drag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}setBall(e)}});
 svg.addEventListener("pointermove",function(e){if(drag)setBall(e)});
 ["pointerup","pointercancel"].forEach(function(n){svg.addEventListener(n,function(){drag=false})});
@@ -245,22 +260,23 @@ function place2(){var Dq=dpo(),fr=null,cs=[[!flip,flipH],[!flip,!flipH],[flip,fl
 var Dp=dpo(),dv=nearCorner(Dp)?52:depVal(Dp,dflip,dflipH);lastD=typeof dv==="number"?Math.round(dv):null;document.getElementById("vy").textContent=typeof dv==="number"?Math.round(dv):dv;refreshNote();drawDL()}
 world.appendChild(bg);world.appendChild(yb);world.appendChild(wb);update();place2();
 function bind(id,fn){var b=document.getElementById(id);b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");fn(on)})}
-function cyc(id,fn){var b=document.getElementById(id);b.addEventListener("click",function(){var n=((+b.getAttribute("data-s"))+1)%3;b.setAttribute("data-s",n);b.setAttribute("aria-pressed",n>0?"true":"false");fn(n)})}
+function cyc(id,fn,guard){var b=document.getElementById(id);b.addEventListener("click",function(){var p=+b.getAttribute("data-s"),n=(p+1)%3;if(guard&&guard(p,n)===false)return;b.setAttribute("data-s",n);b.setAttribute("aria-pressed",n>0?"true":"false");fn(n)})}
 (function(){var bd=document.querySelector(".board"),btn=document.getElementById("info"),sh=document.getElementById("sheet"),cl=document.querySelector('rect[fill="url(#cloth)"]');
-function place(){var b=bd.getBoundingClientRect(),c=cl.getBoundingClientRect();sh.style.left=(c.left-b.left)+"px";sh.style.top=(c.top-b.top)+"px";sh.style.width=c.width+"px";sh.style.height=c.height+"px";sh.style.fontSize=(window.innerWidth>=600&&window.innerHeight>=700)?(c.width*.0345).toFixed(2)+"px":""}
+function place(e){e=e||sh;var b=bd.getBoundingClientRect(),c=cl.getBoundingClientRect();e.style.left=(c.left-b.left)+"px";e.style.top=(c.top-b.top)+"px";e.style.width=c.width+"px";e.style.height=c.height+"px";e.style.fontSize=(window.innerWidth>=600&&window.innerHeight>=700)?(c.width*.0345).toFixed(2)+"px":""}
+window.__d3cPlace=place;
 function tog(on){if(on===undefined)on=sh.style.display!=="flex";if(on)place();sh.style.display=on?"flex":"none";btn.setAttribute("aria-expanded",on?"true":"false")}
 btn.addEventListener("click",function(){tog()});sh.addEventListener("click",function(){tog(false)});
 window.addEventListener("resize",function(){if(sh.style.display==="flex")place()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")tog(false)})})();
 cyc("b2",function(n){var d=n>=2?"block":"none";a.style.display=d;g3.style.display=d});
 cyc("b3",function(n){var d=n>=2?"block":"none";dpG.style.display=d;dlG.style.display=d});
-cyc("b4",function(n){var d=n>=2?"block":"none";visG.style.display=d;trG.style.display=d});
+cyc("b4",function(n){var d=n>=2?"block":"none";visG.style.display=d;trG.style.display=d},function(p,n){return window.__d3cGate?window.__d3cGate(p,n):true});
 })();
 </script>
 <script>
 (function(){
 var sh=document.getElementById("sheet"),FR=sh.innerHTML,L="fr";
-var EN='<h2>Aim of the game</h2><p>Understand, learn and apply the diamond system (French three-cushion billiards).</p><h2>How to play</h2><ul><li>1. Place the three balls by dragging them with your finger: <b>red</b> = arrival, <b>yellow</b> = departure, <b>white</b> = cue ball.</li><li>2. Tap a coloured button: once, the value; twice, values, diagonals and path on the table; three times, put it away.</li><li>3. Work it out: <b>aim = departure − arrival</b>.</li><li>4. Red and yellow less than one ball apart: the white becomes the departure ball and the arrival is halfway between the two.</li></ul><h2>In practice</h2><ul><li><b>Strike the cue ball at the centre, with the maximum of good side spin.</b></li><li>Departure from the long rail: aim at the rail, next to the value. Departure from the short rail: aim through the rail.</li></ul><h2>Limits</h2><p>Only valid if the shot goes from the <b>long rail to the short rail</b> and if <b>departure ≥ arrival</b>.</p><p>It is a <b>theoretical</b> system, the points shown are only a guide and are left to the player’s judgment.</p><p class="cp">Copyright diamond3c</p>';
+var EN='<h2>Aim of the game</h2><p>Understand, learn and apply the diamond system (French three-cushion billiards).</p><h2>How to play</h2><ul><li>1. Place the three balls by dragging them with your finger: <b>red</b> = arrival, <b>yellow</b> = departure, <b>white</b> = cue ball.</li><li>2. Tap a coloured button: once, the value; twice, values, diagonals and path on the table; three times, put it away.</li><li>3. Work it out: <b>aim = departure − arrival</b>.</li><li>4. Red and yellow less than one ball apart: the white becomes the departure ball and the arrival is halfway between the two.</li></ul><h2>In practice</h2><ul><li><b>Strike the cue ball at the centre, with the maximum of good side spin.</b></li><li>Departure from the long rail: aim at the rail, next to the value. Departure from the short rail: aim through the rail.</li></ul><h2>Limits</h2><p>Only valid if the shot goes from the <b>long rail to the short rail</b> and if <b>departure ≥ arrival</b>.</p><p>It is a <b>theoretical</b> system, the points shown are only a guide and are left to the player’s judgment.</p><p class="cp">Copyright diamond3c<span class="act"> · <u data-a="code">Activation code</u></span></p>';
 var T={fr:{title:"Diamond System – Billard 3 bandes",info:"Informations",nav:"Affichages",tab:"Billard français vu de dessus, posé dans le sens de la hauteur : tapis bleu, bandes en bois, diamants, billes rouge et jaune",b:["Arrivée","Départ","Visée"]},
 en:{title:"Diamond System – Three-cushion billiards",info:"Information",nav:"Displays",tab:"French carom billiard table seen from above, set upright: blue cloth, wooden rails, diamonds, red and yellow balls",b:["Arrival","Departure","Aim"]}};
 function $(i){return document.getElementById(i)}
@@ -270,12 +286,90 @@ document.querySelector(".btns").setAttribute("aria-label",t.nav);$("table").setA
 ["b2","b3","b4"].forEach(function(id,i){$(id).querySelector("span").textContent=t.b[i]});
 var n=$("nw");if(n)n.textContent=n.textContent.replace(/non applicable|not applicable/,l==="en"?"not applicable":"non applicable");
 $("fr").setAttribute("aria-pressed",l==="fr"?"true":"false");$("en").setAttribute("aria-pressed",l==="en"?"true":"false");
-try{localStorage.setItem("d3c-lang",l)}catch(e){}}
+try{localStorage.setItem("d3c-lang",l)}catch(e){}
+if(window.__d3cLang)window.__d3cLang()}
 $("fr").addEventListener("click",function(e){e.stopPropagation();set("fr")});
 $("en").addEventListener("click",function(e){e.stopPropagation();set("en")});
 var s0=null;try{s0=localStorage.getItem("d3c-lang")}catch(e){}
 if(s0!=="fr"&&s0!=="en")s0=((navigator.language||"fr").slice(0,2)==="fr")?"fr":"en";
 window.__lng=s0;if(s0!=="fr")set(s0)})();
+</script>
+<script>
+/* ===== Essais gratuits et déblocage =====
+   Version gratuite : 3 essais de la visée complète (2e appui sur le bouton blanc, valable jusqu'à sa fermeture au 3e appui).
+   Ensuite : écran « Débloquer ». Le paiement (Stripe) et la vérification des codes passent par une petite API (Cloudflare Worker) :
+     GET {api}/checkout               -> redirige vers le paiement Stripe
+     GET {api}/claim?session_id=...   -> {"code":"XXXX-XXXX-XXXX"}   (après paiement, retour sur l'app avec ?session_id=...)
+     GET {api}/check?code=...         -> {"ok":true}
+   Tant que api est vide, le bouton reste sur « Bientôt disponible ». */
+(function(){
+var CFG=window.D3C_CFG||{api:"",price:"6,99 €"},MAX=3;
+var $=function(i){return document.getElementById(i)},lock=$("lock"),badge=$("essai"),info=$("info"),sheet=$("sheet");
+function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var used=parseInt(sget("d3c-essais"),10)||0,unlocked=!!sget("d3c-code"),active=false,mode=null,payload=null,msgKey="",copied=false;
+var TX={
+fr:{badge:function(n){return"Essai "+n+"/"+MAX},
+lockT:"Essais terminés",lockP1:"Vous avez utilisé vos "+MAX+" essais gratuits de la visée complète.",
+lockP2:"Débloquez diamond3c pour un achat unique de <b>"+CFG.price+"</b>, sans abonnement.",
+buy:"Débloquer – "+CFG.price,soon:"Bientôt disponible",have:"J’ai déjà un code",ph:"Code d’activation",ok:"Valider",close:"Fermer",
+codeT:"Code d’activation",codeP:"Saisissez le code reçu après votre achat.",
+thanksT:"Merci !",thanksP:"Voici votre code d’activation. Gardez-le : il permet de retrouver votre achat sur un autre appareil.",copy:"Copier le code",copied:"Copié ✓",cont:"Continuer",
+okT:"C’est débloqué !",okP:"Merci, toutes les fonctions sont disponibles.",
+failT:"Paiement non confirmé",failP:"Si vous avez payé, écrivez-nous : contact@diamond3c.com",
+m:{empty:"Saisissez votre code.",wait:"Vérification…",bad:"Code non reconnu.",net:"Connexion impossible, réessayez.",soon:"Activation bientôt disponible."}},
+en:{badge:function(n){return"Trial "+n+"/"+MAX},
+lockT:"Trials used up",lockP1:"You have used your "+MAX+" free trials of the full aim display.",
+lockP2:"Unlock diamond3c with a one-time purchase of <b>"+CFG.price.replace(/^(\d+),(\d+) €$/,"€$1.$2")+"</b>, no subscription.",
+buy:"Unlock – "+CFG.price.replace(/^(\d+),(\d+) €$/,"€$1.$2"),soon:"Coming soon",have:"I already have a code",ph:"Activation code",ok:"Confirm",close:"Close",
+codeT:"Activation code",codeP:"Enter the code you received after your purchase.",
+thanksT:"Thank you!",thanksP:"Here is your activation code. Keep it: it lets you restore your purchase on another device.",copy:"Copy code",copied:"Copied ✓",cont:"Continue",
+okT:"Unlocked!",okP:"Thank you, all features are available.",
+failT:"Payment not confirmed",failP:"If you have paid, write to us: contact@diamond3c.com",
+m:{empty:"Enter your code.",wait:"Checking…",bad:"Code not recognised.",net:"Connection failed, please try again.",soon:"Activation coming soon."}}};
+function T(){return TX[window.__lng==="en"?"en":"fr"]}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function refreshBadge(){document.body.classList.toggle("unlocked",unlocked);
+if(active&&!unlocked){badge.textContent=T().badge(used);badge.style.display="block"}else badge.style.display="none"}
+function render(){if(!mode)return;var t=T(),h="",inp=lock.querySelector("input"),keep=inp?inp.value:"";
+var field='<input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="'+esc(t.ph)+'" aria-label="'+esc(t.ph)+'"><p class="msg" id="lkmsg" role="status"></p><button type="button" class="lk" data-a="check">'+esc(t.ok)+'</button>';
+if(mode==="lock"){h="<h2>"+t.lockT+"</h2><p>"+t.lockP1+"</p><p>"+t.lockP2+"</p>"+
+'<button type="button" class="lk gold" data-a="buy"'+(CFG.api?"":" disabled")+">"+(CFG.api?t.buy:t.soon)+"</button>"+
+"<p>"+t.have+"</p>"+field+'<button type="button" class="lk" data-a="close" style="border-color:#c58a5a;color:#fff">'+t.close+"</button>"}
+else if(mode==="code"){h="<h2>"+t.codeT+"</h2><p>"+t.codeP+"</p>"+field+'<button type="button" class="lk" data-a="close" style="border-color:#c58a5a;color:#fff">'+t.close+"</button>"}
+else if(mode==="thanks"){h="<h2>"+t.thanksT+"</h2><p>"+t.thanksP+'</p><div class="code" id="thxcode">'+esc(payload)+'</div><button type="button" class="lk gold" data-a="copy">'+(copied?t.copied:t.copy)+'</button><button type="button" class="lk" data-a="close">'+t.cont+"</button>"}
+else if(mode==="ok"){h="<h2>"+t.okT+"</h2><p>"+t.okP+'</p><button type="button" class="lk gold" data-a="close">'+t.cont+"</button>"}
+else{h="<h2>"+t.failT+"</h2><p>"+t.failP+'</p><button type="button" class="lk" data-a="close">'+t.close+"</button>"}
+lock.innerHTML=h;var n=lock.querySelector("input");if(n){n.value=keep;setMsg(msgKey)}}
+function setMsg(k){msgKey=k;var m=$("lkmsg");if(m)m.textContent=k?T().m[k]:""}
+function place(){if(window.__d3cPlace)window.__d3cPlace(lock)}
+function show(m,p){mode=m;payload=p||null;msgKey="";copied=false;sheet.style.display="none";info.setAttribute("aria-expanded","false");render();place();lock.style.display="flex"}
+function hide(){mode=null;lock.style.display="none";lock.innerHTML=""}
+function unlock(c){sset("d3c-code",c);unlocked=true;active=false;refreshBadge()}
+function check(){var i=$("code"),v=i?i.value.trim().toUpperCase():"";if(!v){setMsg("empty");return}
+if(!CFG.api){setMsg("soon");return}setMsg("wait");
+fetch(CFG.api+"/check?code="+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){unlock(v);show("ok")}else setMsg("bad")}).catch(function(){setMsg("net")})}
+function copy(){var c=payload;function done(){copied=true;render()}
+try{navigator.clipboard.writeText(c).then(done,function(){})}catch(e){}}
+lock.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-a]");if(!el||el.disabled)return;var a=el.getAttribute("data-a");
+if(a==="close")hide();else if(a==="check")check();else if(a==="copy")copy();
+else if(a==="buy"&&CFG.api)location.href=CFG.api+"/checkout"});
+lock.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="code")check();if(e.key==="Escape")hide()});
+document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("#sheet [data-a=code]");if(el&&!unlocked)show("code")});
+info.addEventListener("click",function(){if(mode)hide()});
+window.addEventListener("resize",function(){if(mode)place()});
+window.__d3cGate=function(prev,next){
+if(next===2){if(unlocked)return true;
+if(used<MAX){used++;sset("d3c-essais",String(used));active=true;refreshBadge();return true}
+show("lock");return false}
+if(prev===2){active=false;refreshBadge()}
+return true};
+window.__d3cLang=function(){refreshBadge();render()};
+refreshBadge();
+var sid=null;try{sid=new URLSearchParams(location.search).get("session_id")}catch(e){}
+if(sid&&CFG.api){try{history.replaceState(null,"",location.pathname)}catch(e){}
+fetch(CFG.api+"/claim?session_id="+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(j){if(j&&j.code){unlock(j.code);show("thanks",j.code)}else show("fail")}).catch(function(){show("fail")})}
+})();
 </script>
 <script>
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
