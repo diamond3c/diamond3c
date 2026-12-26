@@ -303,7 +303,7 @@ window.__lng=s0;if(s0!=="fr")set(s0)})();
      GET {api}/check?code=...         -> {"ok":true}
    Tant que api est vide, le bouton reste sur « Bientôt disponible ». */
 (function(){
-var CFG=window.D3C_CFG||{api:"",price:"6,99 €"},MAX=3;
+var CFG=window.D3C_CFG||{api:"",price:"5,99 €"},MAX=3,DEMO=false,DEMOCODE="TEST-0000-DEMO"; /* DEMO : simulation du paiement pour l'environnement de test (false dans le paquet GitHub) */
 var $=function(i){return document.getElementById(i)},lock=$("lock"),badge=$("essai"),info=$("info"),sheet=$("sheet");
 function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -334,7 +334,7 @@ if(active&&!unlocked){badge.textContent=T().badge(used);badge.style.display="blo
 function render(){if(!mode)return;var t=T(),h="",inp=lock.querySelector("input"),keep=inp?inp.value:"";
 var field='<input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="'+esc(t.ph)+'" aria-label="'+esc(t.ph)+'"><p class="msg" id="lkmsg" role="status"></p><button type="button" class="lk" data-a="check">'+esc(t.ok)+'</button>';
 if(mode==="lock"){h="<h2>"+t.lockT+"</h2><p>"+t.lockP1+"</p><p>"+t.lockP2+"</p>"+
-'<button type="button" class="lk gold" data-a="buy"'+(CFG.api?"":" disabled")+">"+(CFG.api?t.buy:t.soon)+"</button>"+
+'<button type="button" class="lk gold" data-a="buy"'+(CFG.api||DEMO?"":" disabled")+">"+(CFG.api||DEMO?t.buy+(DEMO&&!CFG.api?" (test)":""):t.soon)+"</button>"+
 "<p>"+t.have+"</p>"+field+'<button type="button" class="lk" data-a="close" style="border-color:#c58a5a;color:#fff">'+t.close+"</button>"}
 else if(mode==="code"){h="<h2>"+t.codeT+"</h2><p>"+t.codeP+"</p>"+field+'<button type="button" class="lk" data-a="close" style="border-color:#c58a5a;color:#fff">'+t.close+"</button>"}
 else if(mode==="thanks"){h="<h2>"+t.thanksT+"</h2><p>"+t.thanksP+'</p><div class="code" id="thxcode">'+esc(payload)+'</div><button type="button" class="lk gold" data-a="copy">'+(copied?t.copied:t.copy)+'</button><button type="button" class="lk" data-a="close">'+t.cont+"</button>"}
@@ -347,13 +347,14 @@ function show(m,p){mode=m;payload=p||null;msgKey="";copied=false;sheet.style.dis
 function hide(){mode=null;lock.style.display="none";lock.innerHTML=""}
 function unlock(c){sset("d3c-code",c);unlocked=true;active=false;refreshBadge()}
 function check(){var i=$("code"),v=i?i.value.trim().toUpperCase():"";if(!v){setMsg("empty");return}
+if(DEMO&&!CFG.api){if(v===DEMOCODE){unlock(v);show("ok")}else setMsg("bad");return}
 if(!CFG.api){setMsg("soon");return}setMsg("wait");
 fetch(CFG.api+"/check?code="+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){unlock(v);show("ok")}else setMsg("bad")}).catch(function(){setMsg("net")})}
 function copy(){var c=payload;function done(){copied=true;render()}
 try{navigator.clipboard.writeText(c).then(done,function(){})}catch(e){}}
 lock.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-a]");if(!el||el.disabled)return;var a=el.getAttribute("data-a");
 if(a==="close")hide();else if(a==="check")check();else if(a==="copy")copy();
-else if(a==="buy"&&CFG.api)location.href=CFG.api+"/checkout"});
+else if(a==="buy"){if(CFG.api)location.href=CFG.api+"/checkout";else if(DEMO){unlock(DEMOCODE);show("thanks",DEMOCODE)}}});
 lock.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="code")check();if(e.key==="Escape")hide()});
 document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("#sheet [data-a=code]");if(el&&!unlocked)show("code")});
 info.addEventListener("click",function(){if(mode)hide()});
