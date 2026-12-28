@@ -1,6 +1,6 @@
 /* Mode hors ligne de Diamond System.
    Pour publier une nouvelle version, changez le numéro ci-dessous (v3 -> v4). */
-const CACHE = "diamond3c-v15";
+const CACHE = "diamond3c-v16";
 const PRECACHE = [
   "./",
   "index.html",

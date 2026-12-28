@@ -210,7 +210,8 @@ function nearCorner(b){return[[X0,Y0],[X1,Y0],[X0,Y1],[X1,Y1]].some(function(c){
 var close=false;
 function ap(){return close?{x:(ball.x+ball2.x)/2,y:(ball.y+ball2.y)/2}:ball}
 function dpo(){return close?ball3:ball2}
-function update(){close=Math.hypot(ball.x-ball2.x,ball.y-ball2.y)<=4*BR;var A=ap(),f=true,h=false,r=null;var sel=null;[[true,false],[true,true],[false,false],[false,true]].some(function(c){var q=nearCorner(A)?22:val([c[1]?X0+X1-A.x:A.x,c[0]?Y0+Y1-A.y:A.y]);if(typeof q==="number"){sel={c:c,q:q};return true}});if(!sel)sel={c:[true,false],q:val([A.x,Y0+Y1-A.y])};f=sel.c[0];h=sel.c[1];r=sel.q;
+function update(){close=Math.hypot(ball.x-ball2.x,ball.y-ball2.y)<=4*BR;var A=ap(),f=true,h=false,r=null;var sel=null;[[true,false],[true,true],[false,false],[false,true]].some(function(c){var q=nearCorner(A)?22:val([c[1]?X0+X1-A.x:A.x,c[0]?Y0+Y1-A.y:A.y]);if(typeof q==="number"){sel={c:c,q:q};return true}});if(!sel)sel={c:[true,false],q:val([A.x,Y0+Y1-A.y])};if(!sel.c[1]&&typeof sel.q==="number"&&sel.q>50&&!nearCorner(A)){var mc=[!sel.c[0],false],q2=val([A.x,mc[0]?Y0+Y1-A.y:A.y]);if(typeof q2==="number"&&q2<sel.q)sel={c:mc,q:q2}}
+f=sel.c[0];h=sel.c[1];r=sel.q;
 if(f!==flip||h!==flipH){flip=f;flipH=h;draw()}
 place2();
 if(nearCorner(A))r=22;
